@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ElevatePro HR & Business Consulting</title>
+    <meta name="description"
+        content="Empowering organizations through strategic, innovative, and result-driven HR solutions." />
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        coffee: '#4A3B32',
+                        'coffee-light': '#6D5A4B',
+                        champagne: '#F0EBE0',
+                        beige: '#F5F5F4',
+                        sand: '#E6E1D6',
+                        gold: '#B08D55',
+                        'gold-light': '#D4AF37',
+                    },
+                    fontFamily: {
+                        playfair: ['"Playfair Display"', 'serif'],
+                        outfit: ['"Outfit"', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'hero-gradient': 'linear-gradient(135deg, #F5F5F4 0%, #F0EBE0 100%)',
+                        'soft-glow': 'radial-gradient(circle at 50% 50%, rgba(176, 141, 85, 0.1) 0%, transparent 70%)',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="./src/style.css">
+</head>
+
+<body class="antialiased overflow-x-hidden selection:bg-gold/20 selection:text-coffee">
+
+    <!-- Navbar -->
+    <header id="navbar" class="fixed w-full z-50 transition-all duration-500 liquid-nav">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <!-- Text Logo -->
+            <a href="index.html" class="flex flex-col group">
+                <span
+                    class="font-playfair font-bold text-3xl text-coffee leading-none tracking-tight group-hover:text-gold transition-colors duration-300">Elevate<span
+                        class="text-gold group-hover:text-coffee transition-colors duration-300">Pro</span></span>
+                <span
+                    class="text-[0.65rem] uppercase tracking-[0.25em] text-coffee/70 font-medium mt-1 group-hover:tracking-[0.3em] transition-all duration-300">HR
+                    & Business Consulting</span>
+            </a>
+
+            <nav class="hidden md:flex space-x-8">
+                <a href="index.html"
+                    class="nav-link text-coffee font-medium text-sm tracking-widest uppercase hover:text-gold transition-colors">Home</a>
+
+                <!-- Company Dropdown -->
+                <div class="relative group">
+                    <button
+                        class="nav-link text-coffee font-medium text-sm tracking-widest uppercase hover:text-gold transition-colors flex items-center gap-1">
+                        Company <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7">
+                            </path>
+                        </svg>
+                    </button>
+                    <div class="absolute top-full left-0 pt-4 hidden group-hover:block min-w-[200px]">
+                        <div
+                            class="bg-white/95 backdrop-blur-md border border-sand shadow-xl rounded-sm p-2 flex flex-col">
+                            <a href="overview.html"
+                                class="px-4 py-2 text-sm text-coffee uppercase tracking-wider hover:bg-beige transition-colors">Overview</a>
+                            <a href="values.html"
+                                class="px-4 py-2 text-sm text-coffee uppercase tracking-wider hover:bg-beige transition-colors">Values</a>
+                            <a href="philosophy.html"
+                                class="px-4 py-2 text-sm text-coffee uppercase tracking-wider hover:bg-beige transition-colors">Philosophy</a>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="index.html#services"
+                    class="nav-link text-coffee font-medium text-sm tracking-widest uppercase hover:text-gold transition-colors">Services</a>
+                <a href="index.html#industries"
+                    class="nav-link text-coffee font-medium text-sm tracking-widest uppercase hover:text-gold transition-colors">Industries</a>
+                <a href="index.html#contact"
+                    class="nav-link text-coffee font-medium text-sm tracking-widest uppercase hover:text-gold transition-colors">Contact</a>
+            </nav>
+
+            <div class="hidden md:flex items-center space-x-4">
+                <a href="#contact"
+                    class="px-6 py-2 border border-gold text-gold hover:bg-gold hover:text-white transition-all duration-300 text-sm tracking-wider uppercase font-medium">Let's
+                    Connect</a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-coffee focus:outline-none">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7">
+                    </path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu"
+            class="hidden md:hidden bg-white/95 backdrop-blur-md absolute top-full left-0 w-full py-6 border-b border-sand shadow-lg">
+            <div class="flex flex-col items-center space-y-6">
+                <a href="index.html"
+                    class="text-coffee hover:text-gold text-sm uppercase tracking-widest font-medium">Home</a>
+                <a href="overview.html"
+                    class="text-coffee hover:text-gold text-sm uppercase tracking-widest font-medium">Overview</a>
+                <a href="values.html"
+                    class="text-coffee hover:text-gold text-sm uppercase tracking-widest font-medium">Values</a>
+                <a href="philosophy.html"
+                    class="text-coffee hover:text-gold text-sm uppercase tracking-widest font-medium">Philosophy</a>
+                <a href="#services"
+                    class="text-coffee hover:text-gold text-sm uppercase tracking-widest font-medium">Services</a>
+                <a href="#industries"
+                    class="text-coffee hover:text-gold text-sm uppercase tracking-widest font-medium">Industries</a>
+                <a href="#contact"
+                    class="text-coffee hover:text-gold text-sm uppercase tracking-widest font-medium">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden bg-white">
+            <!-- Background Image with Opacity -->
+            <div class="absolute inset-0 z-0">
+                <img src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80"
+                    alt="Office Background" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-white/90"></div>
+            </div>
+
+            <div class="container mx-auto px-6 relative z-10 text-center" data-aos="fade-up">
+                <div
+                    class="inline-block px-6 py-2 border border-gold/30 rounded-full mb-8 bg-white/50 backdrop-blur-sm">
+                    <span class="text-gold font-bold tracking-widest uppercase text-xs">Premium HR Solutions</span>
+                </div>
+
+                <h1 class="font-playfair text-5xl md:text-8xl font-bold mb-8 leading-tight text-coffee drop-shadow-sm">
+                    Expertise that <br /><span class="text-gradient italic">Elevates</span> Your Business
+                </h1>
+
+                <p class="text-lg md:text-xl text-coffee/80 max-w-2xl mx-auto mb-12 font-light leading-relaxed">
+                    Unlocking potential through strategic talent acquisition <br />and innovative workforce solutions.
+                </p>
+
+                <div class="flex flex-col sm:flex-row justify-center gap-6">
+                    <a href="#services"
+                        class="px-8 py-4 bg-coffee text-white font-medium tracking-wide text-sm uppercase hover:bg-gold transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-1">Our
+                        Expertise</a>
+                    <a href="#contact"
+                        class="px-8 py-4 border border-coffee text-coffee font-medium tracking-wide text-sm uppercase hover:bg-coffee hover:text-white transition-all duration-300">Get
+                        in Touch</a>
+                </div>
+            </div>
+
+            <!-- Scroll Indicator -->
+            <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce text-coffee/30">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                        d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                </svg>
+            </div>
+        </section>
+
+        <!-- Who We Are Section -->
+        <section id="about" class="py-24 relative bg-white">
+            <!-- Background Image with Opacity -->
+            <div class="absolute inset-0 z-0">
+                <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80"
+                    alt="Meeting Background" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-white/95"></div>
+            </div>
+
+            <div class="container mx-auto px-6 relative z-10">
+                <div class="flex flex-col lg:flex-row items-center gap-16">
+                    <div class="lg:w-1/2" data-aos="fade-right">
+                        <h3 class="text-gold font-bold tracking-widest uppercase text-xs mb-3">Who We Are</h3>
+                        <h2 class="font-playfair text-4xl md:text-5xl font-bold text-coffee mb-8 leading-tight">
+                            Empowering Growth <br />through Strategic HR</h2>
+                        <div class="w-20 h-[1px] bg-gold mb-8"></div>
+
+                        <p class="text-coffee/70 mb-6 text-lg leading-relaxed font-light">
+                            At <strong>ElevatePro HR & Business Consulting</strong>, we are committed to empowering
+                            organizations through strategic, innovative, and result-driven HR solutions.
+                        </p>
+
+                        <p class="text-coffee/70 mb-8 leading-relaxed font-light">
+                            With over 17 years of HR expertise, we specialize in delivering customized services that
+                            drive growth, enhance efficiency, and support long-term success. We don’t just fill
+                            positions — we help organizations build high-performing, future-ready teams while
+                            strengthening HR foundations.
+                        </p>
+
+                        <div class="grid grid-cols-2 gap-6">
+                            <div class="flex items-center gap-3">
+                                <span class="w-2 h-2 bg-gold rounded-full"></span>
+                                <span class="text-coffee font-medium text-sm">Strategic Planning</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <span class="w-2 h-2 bg-gold rounded-full"></span>
+                                <span class="text-coffee font-medium text-sm">Workforce Solutions</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <span class="w-2 h-2 bg-gold rounded-full"></span>
+                                <span class="text-coffee font-medium text-sm">Talent Acquisition</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <span class="w-2 h-2 bg-gold rounded-full"></span>
+                                <span class="text-coffee font-medium text-sm">HR Operations</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:w-1/2 relative" data-aos="fade-left">
+                        <div
+                            class="relative z-10 glass-card p-4 rounded-xl transform rotate-1 hover:rotate-0 transition-all duration-700">
+                            <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-1.2.1&auto=format&fit=crop&w=1600&q=80"
+                                alt="Team"
+                                class="w-full h-[500px] object-cover rounded-lg filter sepia-[0.2] hover:sepia-0 transition-all duration-700">
+                        </div>
+                        <!-- Decorative Box -->
+                        <div class="absolute -top-4 -right-4 w-full h-full border border-gold/30 rounded-xl z-0"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Our Work in Numbers Section -->
+        <section class="py-20 relative bg-coffee text-white fixed-bg">
+            <div class="absolute inset-0 z-0">
+                <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80"
+                    alt="Cityscape" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-coffee/90"></div>
+            </div>
+
+            <div class="container mx-auto px-6 relative z-10">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-12 text-center">
+                    <div data-aos="fade-up">
+                        <div class="text-5xl md:text-6xl font-playfair font-bold text-gold mb-2">17+</div>
+                        <div class="text-sm tracking-widest uppercase font-medium">Years Experience</div>
+                    </div>
+                    <div data-aos="fade-up" data-aos-delay="100">
+                        <div class="text-5xl md:text-6xl font-playfair font-bold text-gold mb-2">500+</div>
+                        <div class="text-sm tracking-widest uppercase font-medium">Clients Served</div>
+                    </div>
+                    <div data-aos="fade-up" data-aos-delay="200">
+                        <div class="text-5xl md:text-6xl font-playfair font-bold text-gold mb-2">10k+</div>
+                        <div class="text-sm tracking-widest uppercase font-medium">Lives Touched</div>
+                    </div>
+                    <div data-aos="fade-up" data-aos-delay="300">
+                        <div class="text-5xl md:text-6xl font-playfair font-bold text-gold mb-2">24/7</div>
+                        <div class="text-sm tracking-widest uppercase font-medium">Support</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Core Services -->
+        <section id="services" class="py-24 bg-champagne relative section-pattern">
+            <div class="container mx-auto px-6 relative z-10">
+                <div class="text-center mb-20" data-aos="fade-up">
+                    <h3 class="text-gold font-bold tracking-widest uppercase text-xs mb-3">Our Core Services</h3>
+                    <h2 class="font-playfair text-4xl md:text-5xl font-bold text-coffee mb-6">Strategic HR Solutions
+                    </h2>
+                    <div class="w-16 h-[2px] bg-gold mx-auto"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
+                    <!-- Service 1: Recruitment Services -->
+                    <div class="glass-card p-10 group relative overflow-hidden bg-white" data-aos="fade-up"
+                        data-aos-delay="100">
+                        <div
+                            class="absolute top-0 right-0 w-24 h-24 bg-champagne rounded-bl-full -mr-12 -mt-12 transition-all group-hover:bg-gold/20">
+                        </div>
+
+                        <div
+                            class="w-12 h-12 border border-gold text-gold rounded-full flex items-center justify-center mb-8 group-hover:bg-gold group-hover:text-white transition-all duration-300">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                    d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z">
+                                </path>
+                            </svg>
+                        </div>
+
+                        <h3 class="text-2xl font-playfair font-bold text-coffee mb-4">Recruitment Services</h3>
+                        <p class="text-coffee/60 mb-6 font-light">End-to-end hiring support across all levels — from
+                            entry-level to executive leadership.</p>
+
+                        <ul class="space-y-3">
+                            <li class="flex items-center text-sm text-coffee/80"><span
+                                    class="w-1 h-1 bg-gold rounded-full mr-3"></span>Executive Search</li>
+                            <li class="flex items-center text-sm text-coffee/80"><span
+                                    class="w-1 h-1 bg-gold rounded-full mr-3"></span>Cultural Fit Focus</li>
+                            <li class="flex items-center text-sm text-coffee/80"><span
+                                    class="w-1 h-1 bg-gold rounded-full mr-3"></span>Talent Mapping</li>
+                        </ul>
+                    </div>
+
+                    <!-- Service 2: Manpower Supply -->
+                    <div class="glass-card p-10 group relative overflow-hidden bg-white" data-aos="fade-up"
+                        data-aos-delay="200">
+                        <div
+                            class="absolute top-0 right-0 w-24 h-24 bg-champagne rounded-bl-full -mr-12 -mt-12 transition-all group-hover:bg-gold/20">
+                        </div>
+
+                        <div
+                            class="w-12 h-12 border border-gold text-gold rounded-full flex items-center justify-center mb-8 group-hover:bg-gold group-hover:text-white transition-all duration-300">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                    d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4">
+                                </path>
+                            </svg>
+                        </div>
+
+                        <h3 class="text-2xl font-playfair font-bold text-coffee mb-4">Manpower Supply</h3>
+                        <p class="text-coffee/60 mb-6 font-light">Scalable and compliant workforce solutions for
+                            short-term, long-term, and project-based requirements.</p>
+
+                        <ul class="space-y-3">
+                            <li class="flex items-center text-sm text-coffee/80"><span
+                                    class="w-1 h-1 bg-gold rounded-full mr-3"></span>Blue & White Collar</li>
+                            <li class="flex items-center text-sm text-coffee/80"><span
+                                    class="w-1 h-1 bg-gold rounded-full mr-3"></span>Rapid Mobilization</li>
+                            <li class="flex items-center text-sm text-coffee/80"><span
+                                    class="w-1 h-1 bg-gold rounded-full mr-3"></span>Workforce Flexibility</li>
+                        </ul>
+                    </div>
+
+                    <!-- Service 3: Training & Development -->
+                    <div class="glass-card p-10 group relative overflow-hidden bg-white" data-aos="fade-up"
+                        data-aos-delay="300">
+                        <div
+                            class="absolute top-0 right-0 w-24 h-24 bg-champagne rounded-bl-full -mr-12 -mt-12 transition-all group-hover:bg-gold/20">
+                        </div>
+
+                        <div
+                            class="w-12 h-12 border border-gold text-gold rounded-full flex items-center justify-center mb-8 group-hover:bg-gold group-hover:text-white transition-all duration-300">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                    d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                            </svg>
+                        </div>
+
+                        <h3 class="text-2xl font-playfair font-bold text-coffee mb-4">Training & Development</h3>
+                        <p class="text-coffee/60 mb-6 font-light">Tailored learning programs to upskill employees and
+                            align workforce competencies with business goals.</p>
+
+                        <ul class="space-y-3">
+                            <li class="flex items-center text-sm text-coffee/80"><span
+                                    class="w-1 h-1 bg-gold rounded-full mr-3"></span>Leadership Programs</li>
+                            <li class="flex items-center text-sm text-coffee/80"><span
+                                    class="w-1 h-1 bg-gold rounded-full mr-3"></span>Soft Skills Training</li>
+                            <li class="flex items-center text-sm text-coffee/80"><span
+                                    class="w-1 h-1 bg-gold rounded-full mr-3"></span>Skill Gap Analysis</li>
+                        </ul>
+                    </div>
+
+                    <!-- Service 4: HR Operations -->
+                    <div class="glass-card p-10 group relative overflow-hidden bg-white" data-aos="fade-up"
+                        data-aos-delay="400">
+                        <div
+                            class="absolute top-0 right-0 w-24 h-24 bg-champagne rounded-bl-full -mr-12 -mt-12 transition-all group-hover:bg-gold/20">
+                        </div>
+
+                        <div
+                            class="w-12 h-12 border border-gold text-gold rounded-full flex items-center justify-center mb-8 group-hover:bg-gold group-hover:text-white transition-all duration-300">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                    d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01">
+                                </path>
+                            </svg>
+                        </div>
+
+                        <h3 class="text-2xl font-playfair font-bold text-coffee mb-4">HR Operations</h3>
+                        <p class="text-coffee/60 mb-6 font-light">Outsourced HR support for day-to-day operations,
+                            compliance, and task-based assignments.</p>
+
+                        <ul class="space-y-3">
+                            <li class="flex items-center text-sm text-coffee/80"><span
+                                    class="w-1 h-1 bg-gold rounded-full mr-3"></span>Payroll Management</li>
+                            <li class="flex items-center text-sm text-coffee/80"><span
+                                    class="w-1 h-1 bg-gold rounded-full mr-3"></span>Policy Implementation</li>
+                            <li class="flex items-center text-sm text-coffee/80"><span
+                                    class="w-1 h-1 bg-gold rounded-full mr-3"></span>Performance Appraisals</li>
+                        </ul>
+                    </div>
+
+                    <!-- Service 5: Payroll Outsourcing -->
+                    <div class="glass-card p-10 group relative overflow-hidden bg-white" data-aos="fade-up"
+                        data-aos-delay="500">
+                        <div
+                            class="absolute top-0 right-0 w-24 h-24 bg-champagne rounded-bl-full -mr-12 -mt-12 transition-all group-hover:bg-gold/20">
+                        </div>
+
+                        <div
+                            class="w-12 h-12 border border-gold text-gold rounded-full flex items-center justify-center mb-8 group-hover:bg-gold group-hover:text-white transition-all duration-300">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                    d="M9 7h6m0 2h-6m0 4h6m0 2h-6M9 7h6m0 2h-6m0 4h6m0 2h-6M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5z">
+                                </path>
+                            </svg>
+                        </div>
+
+                        <h3 class="text-2xl font-playfair font-bold text-coffee mb-4">Payroll Outsourcing</h3>
+                        <p class="text-coffee/60 mb-6 font-light">Streamlined payroll management ensuring accuracy,
+                            confidentiality, and full statutory compliance.</p>
+
+                        <ul class="space-y-3">
+                            <li class="flex items-center text-sm text-coffee/80"><span
+                                    class="w-1 h-1 bg-gold rounded-full mr-3"></span>Tax Management</li>
+                            <li class="flex items-center text-sm text-coffee/80"><span
+                                    class="w-1 h-1 bg-gold rounded-full mr-3"></span>PF/ESI Compliance</li>
+                            <li class="flex items-center text-sm text-coffee/80"><span
+                                    class="w-1 h-1 bg-gold rounded-full mr-3"></span>Salary Disbursal</li>
+                        </ul>
+                    </div>
+
+                    <!-- Service 6: Leadership Hiring -->
+                    <div class="glass-card p-10 group relative overflow-hidden bg-white" data-aos="fade-up"
+                        data-aos-delay="600">
+                        <div
+                            class="absolute top-0 right-0 w-24 h-24 bg-champagne rounded-bl-full -mr-12 -mt-12 transition-all group-hover:bg-gold/20">
+                        </div>
+
+                        <div
+                            class="w-12 h-12 border border-gold text-gold rounded-full flex items-center justify-center mb-8 group-hover:bg-gold group-hover:text-white transition-all duration-300">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                    d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z">
+                                </path>
+                            </svg>
+                        </div>
+
+                        <h3 class="text-2xl font-playfair font-bold text-coffee mb-4">Leadership Hiring</h3>
+                        <p class="text-coffee/60 mb-6 font-light">Specialized executive search to find visionary leaders
+                            and C-suite executives who drive organizational success.</p>
+
+                        <ul class="space-y-3">
+                            <li class="flex items-center text-sm text-coffee/80"><span
+                                    class="w-1 h-1 bg-gold rounded-full mr-3"></span>Executive Search</li>
+                            <li class="flex items-center text-sm text-coffee/80"><span
+                                    class="w-1 h-1 bg-gold rounded-full mr-3"></span>Confidential Hiring</li>
+                            <li class="flex items-center text-sm text-coffee/80"><span
+                                    class="w-1 h-1 bg-gold rounded-full mr-3"></span>Strategic Fit Assessment</li>
+                        </ul>
+                    </div>
+
+                    <!-- Service 7: BGV -->
+                    <div class="glass-card p-10 group relative overflow-hidden bg-white" data-aos="fade-up"
+                        data-aos-delay="700">
+                        <div
+                            class="absolute top-0 right-0 w-24 h-24 bg-champagne rounded-bl-full -mr-12 -mt-12 transition-all group-hover:bg-gold/20">
+                        </div>
+
+                        <div
+                            class="w-12 h-12 border border-gold text-gold rounded-full flex items-center justify-center mb-8 group-hover:bg-gold group-hover:text-white transition-all duration-300">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                    d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z">
+                                </path>
+                            </svg>
+                        </div>
+
+                        <h3 class="text-2xl font-playfair font-bold text-coffee mb-4">BGV Services</h3>
+                        <p class="text-coffee/60 mb-6 font-light">Comprehensive background verification to build a safe,
+                            compliant, and trustworthy workforce.</p>
+
+                        <ul class="space-y-3">
+                            <li class="flex items-center text-sm text-coffee/80"><span
+                                    class="w-1 h-1 bg-gold rounded-full mr-3"></span>Criminal Records</li>
+                            <li class="flex items-center text-sm text-coffee/80"><span
+                                    class="w-1 h-1 bg-gold rounded-full mr-3"></span>Employment History</li>
+                            <li class="flex items-center text-sm text-coffee/80"><span
+                                    class="w-1 h-1 bg-gold rounded-full mr-3"></span>Education Checks</li>
+                        </ul>
+                    </div>
+
+                    <!-- Service 8: HR Mapping & Advisory -->
+                    <div class="glass-card p-10 group relative overflow-hidden bg-white" data-aos="fade-up"
+                        data-aos-delay="800">
+                        <div
+                            class="absolute top-0 right-0 w-24 h-24 bg-champagne rounded-bl-full -mr-12 -mt-12 transition-all group-hover:bg-gold/20">
+                        </div>
+
+                        <div
+                            class="w-12 h-12 border border-gold text-gold rounded-full flex items-center justify-center mb-8 group-hover:bg-gold group-hover:text-white transition-all duration-300">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                    d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z">
+                                </path>
+                            </svg>
+                        </div>
+
+                        <h3 class="text-2xl font-playfair font-bold text-coffee mb-4">HR Mapping & Advisory</h3>
+                        <p class="text-coffee/60 mb-6 font-light">Strategic insights and market intelligence to guide
+                            your talent decisions and organizational planning.</p>
+
+                        <ul class="space-y-3">
+                            <li class="flex items-center text-sm text-coffee/80"><span
+                                    class="w-1 h-1 bg-gold rounded-full mr-3"></span>Competitor Analysis</li>
+                            <li class="flex items-center text-sm text-coffee/80"><span
+                                    class="w-1 h-1 bg-gold rounded-full mr-3"></span>Compensation Benchmarking</li>
+                            <li class="flex items-center text-sm text-coffee/80"><span
+                                    class="w-1 h-1 bg-gold rounded-full mr-3"></span>Talent Landscaping</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Industry Presence -->
+        <section id="industries" class="py-24 bg-coffee text-white relative overflow-hidden">
+            <div class="absolute inset-0 bg-[#3E3028] opacity-50"></div>
+            <div class="container mx-auto px-6 relative z-10">
+                <div class="flex flex-col md:flex-row gap-16 items-center">
+                    <div class="md:w-1/3" data-aos="fade-right">
+                        <h3 class="text-gold font-bold tracking-widest uppercase text-xs mb-3">Industries</h3>
+                        <h2 class="font-playfair text-4xl font-bold text-white mb-6">Sectors We Serve</h2>
+                        <div class="w-12 h-[1px] bg-white/20 mb-8"></div>
+                        <p class="text-white/70 font-light leading-relaxed">
+                            Our sectoral knowledge ensures we deliver specialized talent and HR solutions that match
+                            unique industry demands.
+                        </p>
+                        <div class="mt-10">
+                            <a href="#contact"
+                                class="inline-block border-b border-gold text-gold hover:text-white transition-colors pb-1 text-sm tracking-widest uppercase">Partner
+                                with us &rarr;</a>
+                        </div>
+                    </div>
+
+                    <!-- Industry Grid: 12 Sectors -->
+                    <div class="md:w-2/3 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4" data-aos="fade-left">
+                        <!-- 1. IT/ITES -->
+                        <div
+                            class="p-6 bg-white/5 backdrop-blur-sm border border-white/10 text-center hover:bg-white/10 transition-all duration-300 group rounded-md">
+                            <div class="text-3xl mb-3 group-hover:scale-110 transition-transform">💻</div>
+                            <h4 class="font-medium text-white/90 text-xs tracking-wide uppercase">IT/ITES</h4>
+                        </div>
+                        <!-- 2. Telecom -->
+                        <div
+                            class="p-6 bg-white/5 backdrop-blur-sm border border-white/10 text-center hover:bg-white/10 transition-all duration-300 group rounded-md">
+                            <div class="text-3xl mb-3 group-hover:scale-110 transition-transform">📡</div>
+                            <h4 class="font-medium text-white/90 text-xs tracking-wide uppercase">Telecom</h4>
+                        </div>
+                        <!-- 3. Oil & Gas -->
+                        <div
+                            class="p-6 bg-white/5 backdrop-blur-sm border border-white/10 text-center hover:bg-white/10 transition-all duration-300 group rounded-md">
+                            <div class="text-3xl mb-3 group-hover:scale-110 transition-transform">🛢️</div>
+                            <h4 class="font-medium text-white/90 text-xs tracking-wide uppercase">Oil & Gas</h4>
+                        </div>
+                        <!-- 4. Power/Energy -->
+                        <div
+                            class="p-6 bg-white/5 backdrop-blur-sm border border-white/10 text-center hover:bg-white/10 transition-all duration-300 group rounded-md">
+                            <div class="text-3xl mb-3 group-hover:scale-110 transition-transform">⚡</div>
+                            <h4 class="font-medium text-white/90 text-xs tracking-wide uppercase">Power/Energy</h4>
+                        </div>
+                        <!-- 5. Construction -->
+                        <div
+                            class="p-6 bg-white/5 backdrop-blur-sm border border-white/10 text-center hover:bg-white/10 transition-all duration-300 group rounded-md">
+                            <div class="text-3xl mb-3 group-hover:scale-110 transition-transform">🏗️</div>
+                            <h4 class="font-medium text-white/90 text-xs tracking-wide uppercase">Construction</h4>
+                        </div>
+                        <!-- 6. Infrastructure -->
+                        <div
+                            class="p-6 bg-white/5 backdrop-blur-sm border border-white/10 text-center hover:bg-white/10 transition-all duration-300 group rounded-md">
+                            <div class="text-3xl mb-3 group-hover:scale-110 transition-transform">🌉</div>
+                            <h4 class="font-medium text-white/90 text-xs tracking-wide uppercase">Infra</h4>
+                        </div>
+                        <!-- 7. Hospitality -->
+                        <div
+                            class="p-6 bg-white/5 backdrop-blur-sm border border-white/10 text-center hover:bg-white/10 transition-all duration-300 group rounded-md">
+                            <div class="text-3xl mb-3 group-hover:scale-110 transition-transform">🏨</div>
+                            <h4 class="font-medium text-white/90 text-xs tracking-wide uppercase">Hospitality</h4>
+                        </div>
+                        <!-- 8. Hotels -->
+                        <div
+                            class="p-6 bg-white/5 backdrop-blur-sm border border-white/10 text-center hover:bg-white/10 transition-all duration-300 group rounded-md">
+                            <div class="text-3xl mb-3 group-hover:scale-110 transition-transform">🛎️</div>
+                            <h4 class="font-medium text-white/90 text-xs tracking-wide uppercase">Hotels</h4>
+                        </div>
+                        <!-- 9. Pharmaceutical -->
+                        <div
+                            class="p-6 bg-white/5 backdrop-blur-sm border border-white/10 text-center hover:bg-white/10 transition-all duration-300 group rounded-md">
+                            <div class="text-3xl mb-3 group-hover:scale-110 transition-transform">💊</div>
+                            <h4 class="font-medium text-white/90 text-xs tracking-wide uppercase">Pharma</h4>
+                        </div>
+                        <!-- 10. Healthcare/Wellness -->
+                        <div
+                            class="p-6 bg-white/5 backdrop-blur-sm border border-white/10 text-center hover:bg-white/10 transition-all duration-300 group rounded-md">
+                            <div class="text-3xl mb-3 group-hover:scale-110 transition-transform">🩺</div>
+                            <h4 class="font-medium text-white/90 text-xs tracking-wide uppercase">Healthcare</h4>
+                        </div>
+                        <!-- 11. BFSI -->
+                        <div
+                            class="p-6 bg-white/5 backdrop-blur-sm border border-white/10 text-center hover:bg-white/10 transition-all duration-300 group rounded-md">
+                            <div class="text-3xl mb-3 group-hover:scale-110 transition-transform">🏦</div>
+                            <h4 class="font-medium text-white/90 text-xs tracking-wide uppercase">BFSI</h4>
+                        </div>
+                        <!-- 12. Retail/FMCG -->
+                        <div
+                            class="p-6 bg-white/5 backdrop-blur-sm border border-white/10 text-center hover:bg-white/10 transition-all duration-300 group rounded-md">
+                            <div class="text-3xl mb-3 group-hover:scale-110 transition-transform">🛒</div>
+                            <h4 class="font-medium text-white/90 text-xs tracking-wide uppercase">Retail</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose Us Section -->
+        <section class="py-24 relative bg-white">
+            <div class="absolute inset-0 z-0">
+                <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80"
+                    alt="Handshake" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-white/95"></div>
+            </div>
+
+            <div class="container mx-auto px-6 relative z-10">
+                <div class="text-center mb-16" data-aos="fade-up">
+                    <h3 class="text-gold font-bold tracking-widest uppercase text-xs mb-3">Why Choose Us</h3>
+                    <h2 class="font-playfair text-4xl md:text-5xl font-bold text-coffee">Your Partner in Growth</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div class="p-8 border border-sand bg-white/80 backdrop-blur-sm hover:border-gold transition-all duration-300"
+                        data-aos="fade-up">
+                        <div class="text-4xl text-gold mb-4">01</div>
+                        <h4 class="font-playfair font-bold text-xl text-coffee mb-3">Industry Expertise</h4>
+                        <p class="text-coffee/70 text-sm leading-relaxed">Deep understanding of various sectors to
+                            provide relevant solutions.</p>
+                    </div>
+                    <div class="p-8 border border-sand bg-white/80 backdrop-blur-sm hover:border-gold transition-all duration-300"
+                        data-aos="fade-up" data-aos-delay="100">
+                        <div class="text-4xl text-gold mb-4">02</div>
+                        <h4 class="font-playfair font-bold text-xl text-coffee mb-3">Flexible Solutions</h4>
+                        <p class="text-coffee/70 text-sm leading-relaxed">Adaptable workforce strategies that grow with
+                            your business.</p>
+                    </div>
+                    <div class="p-8 border border-sand bg-white/80 backdrop-blur-sm hover:border-gold transition-all duration-300"
+                        data-aos="fade-up" data-aos-delay="200">
+                        <div class="text-4xl text-gold mb-4">03</div>
+                        <h4 class="font-playfair font-bold text-xl text-coffee mb-3">Quality Commitment</h4>
+                        <p class="text-coffee/70 text-sm leading-relaxed">Unwavering focus on client success and
+                            reliable delivery.</p>
+                    </div>
+                    <div class="p-8 border border-sand bg-white/80 backdrop-blur-sm hover:border-gold transition-all duration-300"
+                        data-aos="fade-up" data-aos-delay="300">
+                        <div class="text-4xl text-gold mb-4">04</div>
+                        <h4 class="font-playfair font-bold text-xl text-coffee mb-3">Quick Turnaround</h4>
+                        <p class="text-coffee/70 text-sm leading-relaxed">Efficient processes ensuring timely delivery
+                            of talent.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Join Our Team -->
+        <section class="py-24 relative bg-coffee text-white">
+            <div class="absolute inset-0 z-0">
+                <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80"
+                    alt="Teamwork" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-coffee/80"></div>
+            </div>
+
+            <div class="container mx-auto px-6 relative z-10 text-center" data-aos="fade-up">
+                <h2 class="font-playfair text-4xl md:text-5xl font-bold mb-6">Join Our Team!</h2>
+                <p class="text-lg text-white/80 max-w-2xl mx-auto mb-10 font-light">
+                    Are you passionate about HR and business consulting? We are always looking for talented individuals
+                    to join our growing family.
+                </p>
+                <a href="mailto:info@elevatepro.co.in"
+                    class="px-10 py-4 bg-gold text-white font-medium tracking-widest uppercase hover:bg-white hover:text-coffee transition-all duration-300">
+                    Send Your CV
+                </a>
+            </div>
+        </section>
+
+        <!-- Contact / Footer -->
+        <footer id="contact" class="bg-beige pt-24 pb-12 relative overflow-hidden">
+            <div class="container mx-auto px-6 relative z-10">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 mb-20">
+                    <div data-aos="fade-right">
+                        <h2 class="font-playfair text-5xl font-bold text-coffee mb-8">Let's Connect</h2>
+                        <p class="text-coffee/60 mb-10 max-w-md text-lg font-light">
+                            We would be delighted to explore how <span class="text-coffee font-medium">ElevatePro</span>
+                            can support your HR and talent strategy.
+                        </p>
+
+                        <div class="space-y-8">
+                            <!-- Founder -->
+                            <div class="flex items-center gap-6">
+                                <div
+                                    class="w-14 h-14 bg-white border border-sand rounded-full flex items-center justify-center flex-shrink-0 shadow-sm">
+                                    <svg class="w-6 h-6 text-gold" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                            d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z">
+                                        </path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="text-xl font-bold font-playfair text-coffee">Vikrant Dagar</h4>
+                                    <p class="text-gold text-xs tracking-widest uppercase mb-1">Founder</p>
+                                    <p class="text-coffee/60 text-sm">9910102318</p>
+                                </div>
+                            </div>
+
+                            <!-- Co-Founder -->
+                            <div class="flex items-center gap-6">
+                                <div
+                                    class="w-14 h-14 bg-white border border-sand rounded-full flex items-center justify-center flex-shrink-0 shadow-sm">
+                                    <svg class="w-6 h-6 text-gold" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                            d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z">
+                                        </path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="text-xl font-bold font-playfair text-coffee">Pankaj Choudhary</h4>
+                                    <p class="text-gold text-xs tracking-widest uppercase mb-1">Co-Founder</p>
+                                    <p class="text-coffee/60 text-sm">7982318249</p>
+                                </div>
+                            </div>
+
+                            <!-- Email -->
+                            <div class="flex items-center gap-6 pt-6 border-t border-coffee/5 mt-8">
+                                <div
+                                    class="w-12 h-12 bg-coffee text-white rounded-full flex items-center justify-center shadow-lg">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                            d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z">
+                                        </path>
+                                    </svg>
+                                </div>
+                                <a href="mailto:info@elevatepro.co.in"
+                                    class="text-xl font-playfair text-coffee hover:text-gold transition-colors">info@elevatepro.co.in</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-10 rounded-xl shadow-xl border border-sand" data-aos="fade-left">
+                        <h3 class="text-xl font-bold text-coffee mb-8 font-playfair">Send us a Message</h3>
+                        <form class="space-y-6">
+                            <div>
+                                <input type="text"
+                                    class="w-full bg-beige border-b border-sand rounded-none px-4 py-3 focus:border-gold focus:outline-none focus:bg-white text-coffee placeholder-coffee/40 transition-all font-light"
+                                    placeholder="Your Name" />
+                            </div>
+                            <div>
+                                <input type="email"
+                                    class="w-full bg-beige border-b border-sand rounded-none px-4 py-3 focus:border-gold focus:outline-none focus:bg-white text-coffee placeholder-coffee/40 transition-all font-light"
+                                    placeholder="Email Address" />
+                            </div>
+                            <div>
+                                <textarea
+                                    class="w-full bg-beige border-b border-sand rounded-none px-4 py-3 focus:border-gold focus:outline-none focus:bg-white text-coffee placeholder-coffee/40 transition-all h-32 font-light resize-none"
+                                    placeholder="How can we help?"></textarea>
+                            </div>
+                            <button type="button"
+                                class="w-full py-4 bg-coffee text-white font-bold tracking-widest uppercase text-sm hover:bg-gold transition-all duration-300">Send
+                                Message</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="border-t border-coffee/5 pt-8">
+                    <div
+                        class="flex flex-col md:flex-row justify-between items-center text-coffee/40 text-sm font-light">
+                        <p>&copy; 2024 ElevatePro HR & Business Consulting. All rights reserved.</p>
+                        <div class="flex space-x-6 mt-4 md:mt-0">
+                            <a href="#" class="hover:text-gold transition-colors">Privacy Policy</a>
+                            <a href="#" class="hover:text-gold transition-colors">Terms of Service</a>
+                        </div>
+                    </div>
+
+                    <!-- Disclaimer -->
+                    <div class="mt-8 text-[0.65rem] text-coffee/30 text-center leading-relaxed">
+                        <p><strong>Disclaimer:</strong> ElevatePro HR & Business Consulting does not charge any fee from
+                            candidates for recruitment opportunities. Please be aware of fraudulent agencies who may use
+                            our name to solicit fees. We are not responsible for any such payments made to third
+                            parties.</p>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>

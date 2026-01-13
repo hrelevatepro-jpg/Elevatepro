@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Values & Communication - ElevatePro HR & Business Consulting</title>
+    <!-- Fonts & Tailwind -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        coffee: '#4A3B32',
+                        'coffee-light': '#6D5A4B',
+                        champagne: '#F0EBE0',
+                        beige: '#F5F5F4',
+                        sand: '#E6E1D6',
+                        gold: '#B08D55',
+                        'gold-light': '#D4AF37',
+                    },
+                    fontFamily: {
+                        playfair: ['"Playfair Display"', 'serif'],
+                        outfit: ['"Outfit"', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'hero-gradient': 'linear-gradient(135deg, #F5F5F4 0%, #F0EBE0 100%)',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="./src/style.css">
+</head>
+
+<body class="antialiased overflow-x-hidden selection:bg-gold/20 selection:text-coffee">
+
+    <!-- Navbar -->
+    <header id="navbar" class="fixed w-full z-50 transition-all duration-500 liquid-nav">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="index.html" class="flex flex-col group">
+                <span
+                    class="font-playfair font-bold text-3xl text-coffee leading-none tracking-tight group-hover:text-gold transition-colors duration-300">Elevate<span
+                        class="text-gold group-hover:text-coffee transition-colors duration-300">Pro</span></span>
+                <span
+                    class="text-[0.65rem] uppercase tracking-[0.25em] text-coffee/70 font-medium mt-1 group-hover:tracking-[0.3em] transition-all duration-300">HR
+                    & Business Consulting</span>
+            </a>
+
+            <nav class="hidden md:flex space-x-8">
+                <a href="index.html"
+                    class="nav-link text-coffee font-medium text-sm tracking-widest uppercase hover:text-gold transition-colors">Home</a>
+
+                <div class="relative group">
+                    <button
+                        class="nav-link text-coffee font-medium text-sm tracking-widest uppercase hover:text-gold transition-colors flex items-center gap-1">
+                        Company <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7">
+                            </path>
+                        </svg>
+                    </button>
+                    <div class="absolute top-full left-0 pt-4 hidden group-hover:block min-w-[200px]">
+                        <div
+                            class="bg-white/95 backdrop-blur-md border border-sand shadow-xl rounded-sm p-2 flex flex-col">
+                            <a href="overview.html"
+                                class="px-4 py-2 text-sm text-coffee uppercase tracking-wider hover:bg-beige transition-colors">Overview</a>
+                            <a href="values.html"
+                                class="px-4 py-2 text-sm text-gold uppercase tracking-wider hover:bg-beige transition-colors">Values</a>
+                            <a href="philosophy.html"
+                                class="px-4 py-2 text-sm text-coffee uppercase tracking-wider hover:bg-beige transition-colors">Philosophy</a>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="index.html#services"
+                    class="nav-link text-coffee font-medium text-sm tracking-widest uppercase hover:text-gold transition-colors">Services</a>
+                <a href="index.html#industries"
+                    class="nav-link text-coffee font-medium text-sm tracking-widest uppercase hover:text-gold transition-colors">Industries</a>
+                <a href="index.html#contact"
+                    class="nav-link text-coffee font-medium text-sm tracking-widest uppercase hover:text-gold transition-colors">Contact</a>
+            </nav>
+
+            <div class="hidden md:flex items-center space-x-4">
+                <a href="index.html#contact"
+                    class="px-6 py-2 border border-gold text-gold hover:bg-gold hover:text-white transition-all duration-300 text-sm tracking-wider uppercase font-medium">Let's
+                    Connect</a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-coffee focus:outline-none">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7">
+                    </path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu"
+            class="hidden md:hidden bg-white/95 backdrop-blur-md absolute top-full left-0 w-full py-6 border-b border-sand shadow-lg">
+            <div class="flex flex-col items-center space-y-6">
+                <a href="index.html"
+                    class="text-coffee hover:text-gold text-sm uppercase tracking-widest font-medium">Home</a>
+                <a href="overview.html"
+                    class="text-coffee hover:text-gold text-sm uppercase tracking-widest font-medium">Overview</a>
+                <a href="values.html"
+                    class="text-gold hover:text-gold text-sm uppercase tracking-widest font-medium">Values</a>
+                <a href="philosophy.html"
+                    class="text-coffee hover:text-gold text-sm uppercase tracking-widest font-medium">Philosophy</a>
+                <a href="index.html#services"
+                    class="text-coffee hover:text-gold text-sm uppercase tracking-widest font-medium">Services</a>
+                <a href="index.html#contact"
+                    class="text-coffee hover:text-gold text-sm uppercase tracking-widest font-medium">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero -->
+        <section class="relative h-[60vh] flex items-center justify-center overflow-hidden">
+            <div class="absolute inset-0 z-0">
+                <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80"
+                    alt="Values Background" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-white/90"></div>
+            </div>
+            <div class="container mx-auto px-6 relative z-10 text-center">
+                <h1 class="font-playfair text-5xl md:text-7xl font-bold text-coffee mb-6">Our Values</h1>
+                <div class="w-24 h-1 bg-gold mx-auto mb-8"></div>
+                <p class="text-xl text-coffee/70 max-w-2xl mx-auto font-light">
+                    The guiding principles that define our work and our relationships.
+                </p>
+            </div>
+        </section>
+
+        <!-- Values Grid -->
+        <section class="py-24 bg-beige/30 section-pattern">
+            <div class="container mx-auto px-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-5xl mx-auto">
+
+                    <!-- Value 1 -->
+                    <div
+                        class="glass-card p-10 bg-white group hover:bg-coffee hover:text-white transition-all duration-500">
+                        <div class="text-5xl mb-6 text-gold group-hover:text-gold/80 transition-colors">01.</div>
+                        <h3
+                            class="text-3xl font-playfair font-bold text-coffee mb-4 group-hover:text-white transition-colors">
+                            Experience & Expertise</h3>
+                        <p
+                            class="text-coffee/70 font-light leading-relaxed group-hover:text-white/80 transition-colors">
+                            We bring seasoned insight to every challenge. Our depth of knowledge allows us to anticipate
+                            market shifts and offer solutions that are not just reactive, but proactive and strategic.
+                        </p>
+                    </div>
+
+                    <!-- Value 2 -->
+                    <div
+                        class="glass-card p-10 bg-white group hover:bg-coffee hover:text-white transition-all duration-500">
+                        <div class="text-5xl mb-6 text-gold group-hover:text-gold/80 transition-colors">02.</div>
+                        <h3
+                            class="text-3xl font-playfair font-bold text-coffee mb-4 group-hover:text-white transition-colors">
+                            Quality not Quantity</h3>
+                        <p
+                            class="text-coffee/70 font-light leading-relaxed group-hover:text-white/80 transition-colors">
+                            We believe in precision. We do not flood you with resumes; we curate candidates who are the
+                            perfect fit. Our focus is on delivering high-caliber results that drive tangible value.
+                        </p>
+                    </div>
+
+                    <!-- Value 3 -->
+                    <div
+                        class="glass-card p-10 bg-white group hover:bg-coffee hover:text-white transition-all duration-500">
+                        <div class="text-5xl mb-6 text-gold group-hover:text-gold/80 transition-colors">03.</div>
+                        <h3
+                            class="text-3xl font-playfair font-bold text-coffee mb-4 group-hover:text-white transition-colors">
+                            Knowledge & Consultation</h3>
+                        <p
+                            class="text-coffee/70 font-light leading-relaxed group-hover:text-white/80 transition-colors">
+                            We are more than recruiters; we are consultants. We share our market intelligence with you,
+                            guiding your decisions and helping you build a stronger, more competitive organization.
+                        </p>
+                    </div>
+
+                    <!-- Value 4 -->
+                    <div
+                        class="glass-card p-10 bg-white group hover:bg-coffee hover:text-white transition-all duration-500">
+                        <div class="text-5xl mb-6 text-gold group-hover:text-gold/80 transition-colors">04.</div>
+                        <h3
+                            class="text-3xl font-playfair font-bold text-coffee mb-4 group-hover:text-white transition-colors">
+                            Communication</h3>
+                        <p
+                            class="text-coffee/70 font-light leading-relaxed group-hover:text-white/80 transition-colors">
+                            Transparent, honest, and continuous. We believe in keeping you informed every step of the
+                            way. Our 24/7 availability ensures that we are always there when you need us, fostering a
+                            partnership built on trust.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="bg-white py-12 border-t border-coffee/5">
+            <div class="container mx-auto px-6 text-center text-sm text-coffee/40">
+                <p>&copy; 2024 ElevatePro HR & Business Consulting.</p>
+            </div>
+        </footer>
+
+    </main>
+    <script>
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+
+</html>
